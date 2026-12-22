@@ -1,0 +1,32 @@
+{
+  "name": "si-guard",
+  "version": "0.2.0",
+  "description": "Install npm, pnpm and yarn packages through Socket Firewall Free, and run scripts only after a complete install",
+  "keywords": ["npm", "pnpm", "yarn", "supply-chain", "security", "socket-firewall"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/necatikcl/si-guard.git"
+  },
+  "type": "module",
+  "bin": {
+    "si": "bin/si.js",
+    "sir": "bin/sir.js"
+  },
+  "files": ["bin", "dist"],
+  "os": ["darwin", "linux"],
+  "engines": {
+    "node": ">=22.17"
+  },
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test \"test/*.test.js\"",
+    "prepublishOnly": "rm -rf dist && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^7.0.2"
+  }
+}

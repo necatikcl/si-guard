@@ -1,0 +1,2 @@
+# New releases wait seven days before they are installed.
+minimumReleaseAge: 10080
